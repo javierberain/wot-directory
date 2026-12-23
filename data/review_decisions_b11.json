@@ -1,0 +1,20 @@
+[
+  {"review_id": 208, "action": "create", "note": "damane with Tylee's party (ch4); distinct from Norine (White sister)"},
+  {"review_id": 209, "action": "create", "note": "Altaran man in the Maderin hell (ch11); distinct from Mistress Carin (Tarasin Palace, ACoS ch16)"},
+  {"review_id": 210, "action": "create", "note": "innkeeper in Maderin (ch11); distinct from Mistress Wellin (Tower clerk, New Spring)"},
+  {"review_id": 211, "action": "create", "note": "serving maid in Maderin (ch11); distinct from Child Jeral (Whitecloak)"},
+  {"review_id": 212, "action": "create", "note": "Elayne's black gelding (ch13); distinct from Cowin Gemallan 'Fairheart'"},
+  {"review_id": 213, "action": "create", "note": "chief clerk in the Map Room, Royal Palace, Caemlyn (ch17); distinct from Reene Harfor"},
+  {"review_id": 214, "action": "dismiss", "note": "Lews Therin origin on Rand's row; keep Emond's Field"},
+  {"review_id": 215, "action": "dismiss", "note": "Lews Therin origin on Rand's row; keep Emond's Field"},
+  {"review_id": 216, "action": "dismiss", "note": "Lews Therin origin on Rand's row; keep Emond's Field"},
+  {"review_id": 217, "action": "dismiss", "note": "Lews Therin origin on Rand's row; keep Emond's Field"},
+  {"review_id": 218, "action": "dismiss", "note": "namesake: ch24 Marah is a Murandian novice, not Setalle Anan's daughter (Altara, WH ch19); existing origin correct, ch24 appearance to be split off separately"},
+  {"review_id": 219, "action": "create", "rename": "Mair", "note": "text spells the name 'Mair' (plump blue-eyed Arafellin Accepted, ch24); 'Malar' was an extractor misspelling; distinct from Alar (Ogier)"},
+  {"review_id": 220, "action": "merge", "target": "Mezar Kurin", "note": "ch27 Kurin is the Domani Asha'man with Adrielle; same person as Mezar Kurin"},
+  {"review_id": 221, "action": "create", "note": "Captain Mandevwin, one-eyed Cairhienin of the Band of the Red Hand (ch27); distinct from Bertain Gallenne (Mayene)"},
+  {"review_id": 222, "action": "dismiss", "note": "Lews Therin origin on Rand's row; keep Emond's Field"},
+  {"review_id": 223, "action": "create", "note": "Amadician bookkeeper among Faile's followers in Malden (ch30); distinct from Caldin (Aiel)"},
+  {"review_id": 224, "action": "dismiss", "note": "ch32 Kurin is the Sea Folk Windfinder, wrongly matched to Mezar Kurin (Domani Asha'man); existing origin correct, ch32 appearance to be moved to Kurin separately"},
+  {"review_id": 225, "action": "create", "note": "same Map Room clerk as #213 (ch32)"}
+]

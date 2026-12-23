@@ -389,7 +389,7 @@ def build_request_params(tool, user_msg):
     batch)."""
     return {
         "model": MODEL,
-        "max_tokens": 36000,
+        "max_tokens": 64000,
         "system": [{"type": "text", "text": SYSTEM_PROMPT,
                     "cache_control": {"type": "ephemeral"}}],
         "tools": [tool],
