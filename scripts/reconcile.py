@@ -64,6 +64,9 @@ from directory_rules import (
     is_descriptor_epithet,
     is_corrected_misnomer,
     RANK_TOKENS,
+    evidence_context,
+    name_in_text,
+    note_declares_non_character,
 )
 
 DB_PATH = os.path.join(os.path.dirname(__file__), "..", "db", "wot.db")
@@ -934,6 +937,7 @@ def reconcile(book_arg, chapter_number, auto=False, db_path=None):
     roster = Roster(conn)
 
     resolved = {}   # name_used_in_text -> cid
+    listed = {}     # name_used_in_text -> deduped extractor entry (for notes)
 
     print(f"\n=== Reconciling {book['slot']} (order {book_order}) chapter {chapter_number}: "
           f"{data['_meta']['chapter_title']} ===\n")
@@ -944,6 +948,16 @@ def reconcile(book_arg, chapter_number, auto=False, db_path=None):
             continue
         name = char.get("name_used_in_text", "").strip()
         resolved[name] = cid
+        listed[name] = char
+        if cid in _CREATED_THIS_RUN:
+            # A row created from this chapter's `characters` list was first
+            # seen here, whether or not it acts (the appearances loop only
+            # fills this for characters that have an appearance).
+            conn.execute(
+                "UPDATE characters SET first_chapter_id = "
+                "COALESCE(first_chapter_id, ?) WHERE character_id = ?",
+                (chapter_id, cid),
+            )
         reconcile_factions(conn, cid, char, chapter_id)
         roster = Roster(conn)   # refresh so later chars see new rows/aliases
 
@@ -1018,6 +1032,48 @@ def reconcile(book_arg, chapter_number, auto=False, db_path=None):
             (cid, chapter_id, name, m.get("context")))
         mention_count += 1
 
+    # ----- evidence pass ----- (characters with no evidence anywhere)
+    # A character in this chapter's `characters` list that resolved to a row
+    # but has NO appearance and NO mention in ANY chapter of this snapshot
+    # would otherwise leave no trace of where it came from. Record an
+    # EVIDENCE MENTION: an ordinary mentions row whose context is the
+    # extractor's note cleaned of pipeline talk and hedging. A row with
+    # evidence elsewhere is left alone (its thread is not blank). Guarded by
+    # the chapter text so an invented name ('Malar' for the text's 'Mair')
+    # gets no row. Never creates, never overwrites.
+    evidence_count = 0
+    full_text = conn.execute(
+        "SELECT full_text FROM chapters WHERE chapter_id = ?", (chapter_id,)
+    ).fetchone()[0] or ""
+    for name, cid in resolved.items():
+        if conn.execute(
+            "SELECT 1 FROM appearances WHERE character_id = ? "
+            "UNION ALL SELECT 1 FROM mentions WHERE character_id = ?",
+            (cid, cid)).fetchone():
+            continue
+        if note_declares_non_character((listed.get(name) or {}).get("notes")):
+            # The extractor itself says this is a ship or a place. No evidence
+            # row: the row stays bare for hygiene Checks F and L to flag.
+            print(f"  [non-character] '{name}' declared non-character (skipped): "
+                  f"the extractor note says it is not a character; no evidence "
+                  f"row written.")
+            continue
+        candidates = [name] + [r[0] for r in conn.execute(
+            "SELECT alias_text FROM aliases WHERE character_id = ?", (cid,))]
+        if not name_in_text(candidates, full_text):
+            print(f"  [no-evidence] '{name}' has no appearance or mention "
+                  f"anywhere and is not found in chapter text; no evidence row "
+                  f"written.")
+            continue
+        conn.execute(
+            "INSERT OR IGNORE INTO mentions "
+            "(character_id, chapter_id, name_used, context) VALUES (?, ?, ?, ?)",
+            (cid, chapter_id, name,
+             evidence_context((listed.get(name) or {}).get("notes"))))
+        evidence_count += 1
+        print(f"  [evidence] '{name}' has no appearance or mention anywhere; "
+              f"recorded as a mention for this chapter.")
+
     conn.execute("UPDATE chapters SET extracted = 1 WHERE chapter_id = ?",
                  (chapter_id,))
     conn.commit()
@@ -1025,8 +1081,8 @@ def reconcile(book_arg, chapter_number, auto=False, db_path=None):
     pending = conn.execute(
         "SELECT COUNT(*) FROM review_queue WHERE resolved = 0"
     ).fetchone()[0]
-    print(f"\nCommitted: {app_count} appearances, {mention_count} mentions, "
-          f"{rel_count} relationships.")
+    print(f"\nCommitted: {app_count} appearances, {mention_count} mentions "
+          f"(+{evidence_count} evidence), {rel_count} relationships.")
     if dropped_apps:
         print(f"{dropped_apps} appearance(s) belong to unresolved characters "
               f"-- carried in their review-queue payloads, not lost.")

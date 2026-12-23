@@ -10,12 +10,21 @@ All findings are printed for human review; act on them by editing wot.db
 directly.
 
 Usage:
-    python scripts/hygiene_audit.py              # run all three checks, print report
+    python scripts/hygiene_audit.py              # run every check, print report
     python scripts/hygiene_audit.py --with-llm   # add advisory LLM suggestions for
                                                  # ambiguous rows (requires
                                                  # ANTHROPIC_API_KEY)
     python scripts/hygiene_audit.py --db PATH    # audit a specific snapshot file;
                                                  # omit to default to db/wot.db
+
+Checks (all read-only, all advisory):
+  A  generic aliases                 G  disguise map consistency
+  B1 title/group primary names       H  article-only duplicate aliases
+  B2 descriptor placeholders         I  rank-decorated duplicate aliases
+  C  non-individual character rows   J  book slot/label integrity
+  D  identity collisions             K  fuller-name duplicate rows
+  E  fuzzy near-duplicate names      L  rows with no chapter evidence (no
+  F  non-character candidates           appearance and no mention, any type)
 
 Run after ingesting each book.  The wordlists and allow-lists near the top of
 this file are the primary knobs to tune between runs.  They are intentionally
@@ -996,6 +1005,47 @@ def check_k(conn):
     return flagged, n_sup
 
 
+def check_l(conn):
+    """Rows with no chapter evidence: a character of ANY character_type with
+    zero appearances AND zero mentions. Nothing then records which chapter the
+    row came from and the profile's thread is blank. The usual cause is a
+    name in an extraction's `characters` list that got neither an appearance
+    nor a mention (backfill_evidence.py repairs that from the saved JSON);
+    the rest are review-queue resolutions and rows whose only trace is a
+    character_factions.first_chapter_id. Allow-listed names are spared.
+    Check F stays as the stricter 'other'-type empty-shell test."""
+    flagged = []
+    for r in conn.execute(
+        "SELECT c.character_id, c.primary_name, c.character_type "
+        "FROM characters c "
+        "WHERE NOT EXISTS (SELECT 1 FROM appearances a "
+        "                  WHERE a.character_id = c.character_id) "
+        "  AND NOT EXISTS (SELECT 1 FROM mentions m "
+        "                  WHERE m.character_id = c.character_id) "
+        "ORDER BY c.character_id"
+    ):
+        if norm(r["primary_name"]) in PRIMARY_NAME_ALLOWLIST:
+            continue
+        cid = r["character_id"]
+        _apps, rels, facs = dep_counts(conn, cid)
+        fch = conn.execute(
+            "SELECT cf.first_chapter_id FROM character_factions cf "
+            "JOIN chapters ch ON ch.chapter_id = cf.first_chapter_id "
+            "JOIN books b ON b.book_id = ch.book_id "
+            "WHERE cf.character_id = ? "
+            "ORDER BY b.series_order, ch.chapter_number LIMIT 1", (cid,)
+        ).fetchone()
+        flagged.append({
+            "character_id": cid,
+            "primary_name": r["primary_name"],
+            "character_type": r["character_type"],
+            "rels": rels,
+            "facs": facs,
+            "faction_chapter": _resolve_chapter(conn, fch[0]) if fch else None,
+        })
+    return flagged
+
+
 def check_j(conn, db_path):
     """Book slot/label integrity (migration 004): every books row has a
     well-formed slot and a non-empty label, slots are unique, series_order is
@@ -1313,6 +1363,26 @@ def main():
         print("  (none found)")
         print()
 
+    # ── Check L ───────────────────────────────────────────────────────────────
+    l_rows = check_l(conn)
+    _header("CHECK L: ROWS WITH NO CHAPTER EVIDENCE ")
+    print("A character (any type) with no appearance and no mention in any chapter,")
+    print("so nothing records where the row came from and its thread is blank.")
+    print("scripts/backfill_evidence.py recovers the ones the saved extraction JSON")
+    print("still lists; the remainder need a human look (review-queue resolutions,")
+    print("names the text never uses).")
+    print()
+    if l_rows:
+        for r in l_rows:
+            print(f"  cid={r['character_id']}  \"{r['primary_name']}\"  "
+                  f"[{r['character_type']}]  {r['rels']} relationship(s), "
+                  f"{r['facs']} faction link(s); faction first chapter: "
+                  f"{r['faction_chapter'] or '(none)'}")
+        print()
+    else:
+        print("  (none found)")
+        print()
+
     # ── Check J ───────────────────────────────────────────────────────────────
     j_rows = check_j(conn, DB_PATH)
     _header("CHECK J: BOOK SLOT / LABEL INTEGRITY ")
@@ -1384,6 +1454,7 @@ def main():
     print(f"  Check I  - rank-decorated dup aliases:{len(i_rows):4d} flagged")
     print(f"  Check J  - book slot/label issues:   {len(j_rows):4d} flagged")
     print(f"  Check K  - fuller-name duplicate rows:{len(k_rows):4d} flagged")
+    print(f"  Check L  - no chapter evidence:      {len(l_rows):4d} flagged")
     print(f"  Unique characters to review (B+C):   {unique_chars:4d}")
     print()
     print("  Action: review the above and edit wot.db directly.")

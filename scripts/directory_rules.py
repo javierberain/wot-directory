@@ -836,3 +836,115 @@ def refine_age(current, incoming_raw):
     if ri == rc and inc.startswith("about ") and not current.startswith("about "):
         return inc
     return current
+
+
+# ── Chapter evidence (listed-only characters) ────────────────────────────────
+# A character can come out of the extractor's `characters` list without an
+# `appearances` or `mentions` entry for that chapter (the "Akoure" case in
+# Winter's Heart ch 0). The reconciler and backfill_evidence.py then record an
+# EVIDENCE MENTION: an ordinary mentions row whose context is the extractor's
+# own note, stripped of pipeline talk, written only when the name really occurs
+# in the chapter text. These two pure helpers define both halves of that rule.
+
+from collections.abc import Iterable as _Iterable
+
+# Sentences in an extractor note that talk about the pipeline rather than the
+# story. Any sentence matching one of these is dropped from the context.
+_PIPELINE_TALK_RE = re.compile(
+    r"roster|new character|likely match|matches existing|same as|alias of|"
+    r"extract|confidence|not previously",
+    re.IGNORECASE,
+)
+# Sentences that hedge, or reason about identity or presence, are the
+# extractor thinking aloud ("Presumably a false Dragon", "Not present in this
+# chapter", "Treating as the same person as ...") rather than story facts.
+_HEDGE_RE = re.compile(
+    r"likely|presumably|probably|possibly|perhaps|apparently|"
+    r"may be|might be|may not|suggest|unclear|uncertain|"
+    r"not specified|unspecified|not fully specified|"
+    r"same person|same character|treating as|refer to the same|"
+    r"full name given|not present|not physically present|"
+    r"not a physical presence|does not appear|not actually|"
+    r"mentioned only|only mentioned|on-page|qualify as|"
+    r"appears to be|potentially|cautiously|implies|implying|"
+    r"\bi should|removing|given the rules",
+    re.IGNORECASE,
+)
+# A note that says outright the entry is not a character (a ship, a place):
+# the extractor listed it anyway, so no evidence mention may be written for
+# it and hygiene Checks F and L keep flagging the row.
+_NON_CHARACTER_RE = re.compile(
+    r"not a character|rather than a character|place-name|place name|"
+    r"name of a location|named vessel|'s ship|'s vessel|should not include",
+    re.IGNORECASE,
+)
+_SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
+_CURLY_APOSTROPHES = str.maketrans({"\u2019": "'", "\u2018": "'"})
+
+
+def note_declares_non_character(notes: str | None) -> bool:
+    """True when the raw extractor note says the entry is not a character.
+
+    >>> note_declares_non_character("Domon's ship waiting at the harbor. "
+    ...                             "Not a character but a named vessel.")
+    True
+    >>> note_declares_non_character("One of the 51 captured Aes Sedai.")
+    False
+    """
+    text = (notes or "").translate(_CURLY_APOSTROPHES)
+    return bool(text) and _NON_CHARACTER_RE.search(text) is not None
+
+
+def evidence_context(notes: str | None) -> str | None:
+    """The story-facing part of an extractor note, or None if nothing is left.
+
+    Splits on sentence boundaries and drops every sentence that talks about
+    the pipeline (roster, matching, extraction, confidence) or that hedges or
+    reasons about identity or presence (likely, presumably, not present,
+    same person, ...). The survivors are re-joined with single spaces.
+
+    >>> evidence_context("One of the 51 captured Aes Sedai at the Black Tower. "
+    ...                  "Not on roster.")
+    'One of the 51 captured Aes Sedai at the Black Tower.'
+    >>> evidence_context("Historical figure named by Ba'alzamon. "
+    ...                  "Presumably a false Dragon.")
+    "Historical figure named by Ba'alzamon."
+    """
+    text = (notes or "").strip()
+    if not text:
+        return None
+    kept = []
+    for sentence in _SENTENCE_SPLIT_RE.split(text):
+        sentence = sentence.strip()
+        if (not sentence or _PIPELINE_TALK_RE.search(sentence)
+                or _HEDGE_RE.search(sentence)):
+            continue
+        kept.append(sentence)
+    return " ".join(kept) or None
+
+
+def name_in_text(names: _Iterable[str], full_text: str) -> bool:
+    """True if any of `names` occurs in `full_text` as a whole word.
+
+    Case-insensitive; straight and curly apostrophes are treated as equal;
+    runs of whitespace inside a multi-word name match any whitespace in the
+    text. Names shorter than 3 characters are ignored (too easy to hit by
+    accident). The boundary test uses lookarounds rather than \\b so a name
+    that starts or ends on a non-word character still works. An apostrophe is
+    part of the word when letters follow it on both sides (al'Thor), so "Thor"
+    does not match "al'Thor" and "Rand al" does not match "Rand al'Thor"; a
+    possessive ("Akoure's") still counts as the name.
+    """
+    text = (full_text or "").translate(_CURLY_APOSTROPHES)
+    if not text:
+        return False
+    for name in names or ():
+        n = " ".join((name or "").translate(_CURLY_APOSTROPHES).split())
+        if len(n) < 3:
+            continue
+        pattern = (r"(?<!\w)(?<!\w')"
+                   + r"\s+".join(re.escape(tok) for tok in n.split())
+                   + r"(?!\w)(?!'\w{2})")
+        if re.search(pattern, text, re.IGNORECASE):
+            return True
+    return False

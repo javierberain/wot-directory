@@ -1342,9 +1342,14 @@
       </div>`
         : '';
 
+      // Empty thread: say whether the character is at least named somewhere
+      // (the Mentioned Offstage card below) or has no chapter evidence at all.
+      const mentionCount = (d.mentions || []).length;
       const appearances = d.appearances.length
         ? `<div id="thread-list-${cid}">${renderThreadCards(d.appearances)}</div>`
-        : '<p class="hint">No chapter appearances recorded yet.</p>';
+        : mentionCount
+          ? `<p class="hint">Not yet seen on the page. Named in ${mentionCount} chapter${mentionCount === 1 ? '' : 's'}, listed under Mentioned Offstage below.</p>`
+          : '<p class="hint">No chapter evidence recorded for this character yet.</p>';
 
       const rels = d.relationships.length
         ? d.relationships.map(r => `
