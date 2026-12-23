@@ -24,3 +24,4 @@ db/wot_backup.db
 db/wot_clean_book1.db
 .claude/
 docs/
+data/recall_candidates_*

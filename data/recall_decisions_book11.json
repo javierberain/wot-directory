@@ -1,0 +1,773 @@
+[
+  {
+    "kind": "fuller_name",
+    "character": "Akoure",
+    "series_order": 12,
+    "chapter_number": 0,
+    "action": "fuller_name",
+    "fuller_name": "Akoure Vayet",
+    "note": "full name given in the prologue"
+  },
+  {
+    "kind": "fuller_name",
+    "character": "Ronaille",
+    "series_order": 12,
+    "chapter_number": 0,
+    "action": "fuller_name",
+    "fuller_name": "Ronaille Vevanios",
+    "note": "full name given in a letter read by Tsutama"
+  },
+  {
+    "kind": "fuller_name",
+    "character": "Marli",
+    "series_order": 12,
+    "chapter_number": 14,
+    "action": "fuller_name",
+    "fuller_name": "Marli Noichin",
+    "note": "full name given by Reanne"
+  },
+  {
+    "kind": "fuller_name",
+    "character": "Chanelle",
+    "series_order": 12,
+    "chapter_number": 14,
+    "action": "fuller_name",
+    "fuller_name": "Chanelle din Seran White Shark",
+    "note": "full Sea Folk name given in narration"
+  },
+  {
+    "kind": "fuller_name",
+    "character": "Arymilla",
+    "series_order": 12,
+    "chapter_number": 16,
+    "action": "fuller_name",
+    "fuller_name": "Arymilla Marne",
+    "note": "full name spoken by Sareitha"
+  },
+  {
+    "kind": "fuller_name",
+    "character": "Liah",
+    "series_order": 12,
+    "chapter_number": 18,
+    "action": "fuller_name",
+    "fuller_name": "Liah of the Cosaida Chareen",
+    "note": "sept and clan given in Rand's list"
+  },
+  {
+    "kind": "fuller_name",
+    "character": "Lamelle",
+    "series_order": 12,
+    "chapter_number": 18,
+    "action": "fuller_name",
+    "fuller_name": "Lamelle of the Smoke Water Miagoma",
+    "note": "sept and clan given in Rand's list"
+  },
+  {
+    "kind": "fuller_name",
+    "character": "Desora",
+    "series_order": 12,
+    "chapter_number": 18,
+    "action": "fuller_name",
+    "fuller_name": "Desora of the Musara Reyn",
+    "note": "sept and clan given in Rand's list"
+  },
+  {
+    "kind": "fuller_name",
+    "character": "Enaila",
+    "series_order": 12,
+    "chapter_number": 18,
+    "action": "fuller_name",
+    "fuller_name": "Enaila of the Jarra Chareen",
+    "note": "sept and clan given in narration"
+  },
+  {
+    "kind": "fuller_name",
+    "character": "Harilin",
+    "series_order": 12,
+    "chapter_number": 18,
+    "action": "fuller_name",
+    "fuller_name": "Harilin of the Iron Mountain Taardad",
+    "note": "sept and clan given in narration"
+  },
+  {
+    "kind": "fuller_name",
+    "character": "Anaiyella",
+    "series_order": 12,
+    "chapter_number": 21,
+    "action": "fuller_name",
+    "fuller_name": "Anaiyella Narencelona",
+    "note": "full name given in narration"
+  },
+  {
+    "kind": "fuller_name",
+    "character": "Jarid",
+    "series_order": 12,
+    "chapter_number": 35,
+    "action": "fuller_name",
+    "fuller_name": "Jarid Sarand",
+    "note": "full name given in narration"
+  },
+  {
+    "kind": "fuller_name",
+    "character": "Aldin",
+    "series_order": 12,
+    "chapter_number": 13,
+    "action": "dismiss",
+    "note": "'Aldin Miheres' is a mercenary captain named in Caemlyn, not Aldin the Amadician bookkeeper in Malden",
+    "fuller_name": "Aldin Miheres"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Akoure",
+    "series_order": 12,
+    "chapter_number": 0,
+    "action": "mention",
+    "name_used": "Akoure Vayet",
+    "context": "Yukiri tells Pevara that the Gray Ajah has had a letter from her.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Ronaille",
+    "series_order": 12,
+    "chapter_number": 0,
+    "action": "mention",
+    "name_used": "Ronaille Vevanios",
+    "context": "Named in a letter read out by Tsutama as one of three sisters stilled at Dumai's Wells and since Healed by Damer Flinn.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Alwhin",
+    "series_order": 12,
+    "chapter_number": 0,
+    "action": "mention",
+    "name_used": "Alwhin",
+    "context": "Liandrin reminds Suroth that she killed Alwhin at Suroth's wish; Suroth reflects that Alwhin had only been a nuisance as her Voice.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Zaired Elbar",
+    "series_order": 12,
+    "chapter_number": 0,
+    "action": "mention",
+    "name_used": "Elbar",
+    "context": "Suroth counts on him to dispose of a body if needed and to find Darkfriends among the sul'dam.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Desala Nevanche",
+    "series_order": 12,
+    "chapter_number": 0,
+    "action": "mention",
+    "name_used": "Desala",
+    "context": "Melare says Desala is flogging the captured Leane in the cells.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Jala Bandevin",
+    "series_order": 12,
+    "chapter_number": 0,
+    "action": "mention",
+    "name_used": "Jala",
+    "context": "Katerine says Jala and Merym galloped off as soon as they saw who had been captured.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Lelaine Akashi",
+    "series_order": 12,
+    "chapter_number": 0,
+    "action": "mention",
+    "name_used": "Lelaine",
+    "context": "Egwene wonders whether Romanda or Lelaine would give way to the other after her death.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Romanda Cassin",
+    "series_order": 12,
+    "chapter_number": 0,
+    "action": "mention",
+    "name_used": "Romanda",
+    "context": "Egwene wonders whether Romanda or Lelaine would give way to the other after her death.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Tamsin",
+    "series_order": 12,
+    "chapter_number": 0,
+    "action": "mention",
+    "name_used": "Tamsin",
+    "context": "Ituralde thinks of how displeased she would be if he failed to return to Arad Doman.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Zerah Dacan",
+    "series_order": 12,
+    "chapter_number": 0,
+    "action": "mention",
+    "name_used": "Zerah",
+    "context": "Pevara says Zerah and the others can be ordered to fight alongside the hunters.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Cavan Lopar",
+    "series_order": 12,
+    "chapter_number": 0,
+    "action": "dismiss",
+    "note": "'lopar' here is the Seanchan animal, not the Tairen Cavan Lopar"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Nynaeve ti al'Meara Mandragoran",
+    "series_order": 12,
+    "chapter_number": 1,
+    "action": "mention",
+    "name_used": "Nynaeve",
+    "context": "Siuan reflects that her ability with Healing returned when Nynaeve Healed her.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Bela",
+    "series_order": 12,
+    "chapter_number": 1,
+    "action": "mention",
+    "name_used": "Bela",
+    "context": "Siuan thinks the stout mare would have suited her, but has no idea where she is tied.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Stepper",
+    "series_order": 12,
+    "chapter_number": 4,
+    "action": "appearance",
+    "name_used": "Stepper",
+    "notable_actions": "Perrin's mount at the meeting with the Seanchan; another officer's warhorse tries to nip at him.",
+    "note": "on the page in this chapter; verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Dannil Lewin",
+    "series_order": 12,
+    "chapter_number": 4,
+    "action": "mention",
+    "name_used": "Dannil",
+    "context": "Perrin shouts to Dannil and Tell to gather everyone and join Grady once the Seanchan have moved off.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Sevanna of the Jumai Shaido",
+    "series_order": 12,
+    "chapter_number": 5,
+    "action": "appearance",
+    "name_used": "Sevanna",
+    "notable_actions": "Holds court in her tent, attended by gai'shain including Faile; argues with Therava about remaining at Malden, declares she will marry Rand al'Thor and unite the clans, and is told she speaks for the clan chief only as Couladin's widow.",
+    "note": "on the page in this chapter; verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Renna Emain",
+    "series_order": 12,
+    "chapter_number": 6,
+    "action": "mention",
+    "name_used": "Renna",
+    "context": "The chapter opens the morning after her death.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Pips",
+    "series_order": 12,
+    "chapter_number": 6,
+    "action": "mention",
+    "name_used": "Pips",
+    "context": "Mat judges a razor mare's lines to be as good as his gelding's, or better.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Harnan",
+    "series_order": 12,
+    "chapter_number": 7,
+    "action": "mention",
+    "name_used": "Harnan",
+    "context": "Mat thinks of posting Harnan or another Redarm outside the wagon as a guard.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Setalle Anan",
+    "series_order": 12,
+    "chapter_number": 10,
+    "action": "mention",
+    "name_used": "Setalle",
+    "context": "Mat recalls her saying Tuon was like a general planning a battle.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Dara",
+    "series_order": 12,
+    "chapter_number": 11,
+    "action": "dismiss",
+    "note": "'Fal Dara' the Shienaran city, not the cook's helper Dara"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Martyn Tallanvor",
+    "series_order": 12,
+    "chapter_number": 12,
+    "action": "mention",
+    "name_used": "Tallanvor",
+    "context": "Perrin reflects that Tallanvor had been right about the Seanchan and protocol.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Aldin",
+    "series_order": 12,
+    "chapter_number": 13,
+    "action": "dismiss",
+    "note": "the text names 'Aldin Miheres', a mercenary captain, not Aldin the bookkeeper"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Marli",
+    "series_order": 12,
+    "chapter_number": 14,
+    "action": "mention",
+    "name_used": "Marli Noichin",
+    "context": "Reanne reports that she has admitted seeing the weaves; Elayne recalls an earlier attempt to convince her she could learn to channel.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Doilin Mellar",
+    "series_order": 12,
+    "chapter_number": 15,
+    "action": "mention",
+    "name_used": "Doilin Mellar",
+    "context": "Elayne has overheard others disparaging her Guardswomen and Mellar, their commander.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Yurith Azeri",
+    "series_order": 12,
+    "chapter_number": 15,
+    "action": "mention",
+    "name_used": "Yurith Azeri",
+    "context": "Named among the former merchants' guards who give the Guardswomen daily sword lessons.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Melfane Dawlish",
+    "series_order": 12,
+    "chapter_number": 15,
+    "action": "mention",
+    "name_used": "Melfane",
+    "context": "Essande recommends her niece Melfane, a midwife with a shop on Candle Street.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Jaem",
+    "series_order": 12,
+    "chapter_number": 15,
+    "action": "mention",
+    "name_used": "Jaem",
+    "context": "Vandene's Warder; said to praise how quickly the Guardswomen learn the sword.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Arlene",
+    "series_order": 12,
+    "chapter_number": 17,
+    "action": "mention",
+    "name_used": "Arlene",
+    "context": "Arymilla's maid, sent to choose her mistress's bed for the night.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Naris",
+    "series_order": 12,
+    "chapter_number": 17,
+    "action": "mention",
+    "name_used": "Naris",
+    "context": "Elayne realises why Naris had been reluctant to leave her apartments.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Eldrin Cauthon",
+    "series_order": 12,
+    "chapter_number": 17,
+    "action": "dismiss",
+    "note": "the text names 'Eldrin Hackly', a wagon man in an anecdote, not Eldrin Cauthon"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Alsalam",
+    "series_order": 12,
+    "chapter_number": 18,
+    "action": "mention",
+    "name_used": "King Alsalam",
+    "context": "Logain reports that the Council of Merchants claims he still reigns but cannot produce him.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Liah",
+    "series_order": 12,
+    "chapter_number": 18,
+    "action": "mention",
+    "name_used": "Liah of the Cosaida Chareen",
+    "context": "Named in Rand's list of the women who died for him.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Lamelle",
+    "series_order": 12,
+    "chapter_number": 18,
+    "action": "mention",
+    "name_used": "Lamelle of the Smoke Water Miagoma",
+    "context": "Named in Rand's list of the women who died for him.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Desora",
+    "series_order": 12,
+    "chapter_number": 18,
+    "action": "mention",
+    "name_used": "Desora of the Musara Reyn",
+    "context": "Named in Rand's list of the women who died for him.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Ella",
+    "series_order": 12,
+    "chapter_number": 18,
+    "action": "dismiss",
+    "note": "'Ella daughter of Soong' is an Ogier ancestor of Covril, not the Cairhienin Ella"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Ella",
+    "series_order": 12,
+    "chapter_number": 19,
+    "action": "dismiss",
+    "note": "'Ella daughter of Soong' is an Ogier ancestor of Covril, not the Cairhienin Ella"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Mandarb",
+    "series_order": 12,
+    "chapter_number": 20,
+    "action": "appearance",
+    "name_used": "Mandarb",
+    "notable_actions": "Saddled for Lan in the stable, dancing in circles while the grooms struggle with him.",
+    "note": "on the page in this chapter; verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Ethin",
+    "series_order": 12,
+    "chapter_number": 20,
+    "action": "mention",
+    "name_used": "Ethin",
+    "context": "An aged serving man is said to look even frailer than Ethin.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Dara",
+    "series_order": 12,
+    "chapter_number": 20,
+    "action": "dismiss",
+    "note": "'Fal Dara' the Shienaran city, not the cook's helper Dara"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Manel Rochaid",
+    "series_order": 12,
+    "chapter_number": 20,
+    "action": "dismiss",
+    "note": "the text says 'Manfor', a companion of Bashere's on the embassy to Suroth; the 'Manfor' alias on Manel Rochaid looks wrong and should be reviewed"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Estanda",
+    "series_order": 12,
+    "chapter_number": 21,
+    "action": "mention",
+    "name_used": "Estanda",
+    "context": "Named as leader of the rebels besieging the Stone; Darlin says she seized the supplies he sent for.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Simaan",
+    "series_order": 12,
+    "chapter_number": 21,
+    "action": "mention",
+    "name_used": "Simaan",
+    "context": "Bera reports that he and Tedosian wavered before agreement was reached.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Tedosian",
+    "series_order": 12,
+    "chapter_number": 21,
+    "action": "mention",
+    "name_used": "Tedosian",
+    "context": "Bera reports that he and Simaan wavered before agreement was reached.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Hearne",
+    "series_order": 12,
+    "chapter_number": 21,
+    "action": "mention",
+    "name_used": "Hearne",
+    "context": "Bera reports that he was nearly as adamant as Estanda.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Sunamon",
+    "series_order": 12,
+    "chapter_number": 21,
+    "action": "mention",
+    "name_used": "Sunamon",
+    "context": "Bera names him among the High Lords hurrying toward Tear.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Tolmeran",
+    "series_order": 12,
+    "chapter_number": 21,
+    "action": "mention",
+    "name_used": "Tolmeran",
+    "context": "Bera names him among the High Lords hurrying toward Tear.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Varilin",
+    "series_order": 12,
+    "chapter_number": 23,
+    "action": "mention",
+    "name_used": "Varilin",
+    "context": "Has taken most of the negotiating at Darein on herself, claiming Gray Ajah prerogative.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Takima",
+    "series_order": 12,
+    "chapter_number": 23,
+    "action": "mention",
+    "name_used": "Takima",
+    "context": "Named among the Sitters who push their way into the negotiations.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Dagdara Finchey",
+    "series_order": 12,
+    "chapter_number": 23,
+    "action": "mention",
+    "name_used": "Dagdara",
+    "context": "Romanda backed her as a candidate for a Sitter's chair.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Pedra",
+    "series_order": 12,
+    "chapter_number": 24,
+    "action": "mention",
+    "name_used": "Pedra",
+    "context": "A weeping novice says Pedra could not find the classroom either and grew cross.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Desala Nevanche",
+    "series_order": 12,
+    "chapter_number": 24,
+    "action": "mention",
+    "name_used": "Desala",
+    "context": "Leane names her with Melare and calls her a dreadful woman.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Shein Chunla",
+    "series_order": 12,
+    "chapter_number": 24,
+    "action": "mention",
+    "name_used": "Shein Chunla",
+    "context": "A Brown questions Egwene on the mistakes Shein Chunla made before the Third War of Garen's Wall.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Davram Bashere",
+    "series_order": 12,
+    "chapter_number": 26,
+    "action": "dismiss",
+    "note": "'Faile Bashere' is his daughter being addressed, not Davram"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Davram Bashere",
+    "series_order": 12,
+    "chapter_number": 29,
+    "action": "dismiss",
+    "note": "'Faile Bashere' is his daughter being addressed, not Davram"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Davram Bashere",
+    "series_order": 12,
+    "chapter_number": 30,
+    "action": "dismiss",
+    "note": "'Faile Bashere' is his daughter being addressed, not Davram"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Bethamin Zeami",
+    "series_order": 12,
+    "chapter_number": 27,
+    "action": "mention",
+    "name_used": "Bethamin",
+    "context": "Mat would have preferred to have Bethamin or Seta along, since both know the weaves damane use as weapons.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Seta Zarbey",
+    "series_order": 12,
+    "chapter_number": 27,
+    "action": "mention",
+    "name_used": "Seta",
+    "context": "Mat would have preferred to have Bethamin or Seta along, since both know the weaves damane use as weapons.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Aludra",
+    "series_order": 12,
+    "chapter_number": 27,
+    "action": "mention",
+    "name_used": "Aludra",
+    "context": "Mat wonders what is keeping her.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Dairaine Saighan",
+    "series_order": 12,
+    "chapter_number": 29,
+    "action": "mention",
+    "name_used": "Dairaine",
+    "context": "Faile expects Rolan to let her go once he learns about Dairaine.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Elyas Machera",
+    "series_order": 12,
+    "chapter_number": 29,
+    "action": "mention",
+    "name_used": "Elyas",
+    "context": "Perrin recalls Elyas saying the fire in the blood is natural when your life is in danger.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Nengar",
+    "series_order": 12,
+    "chapter_number": 29,
+    "action": "mention",
+    "name_used": "Nengar",
+    "context": "Masema says he left Nengar in charge of his people.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Oren Dautry",
+    "series_order": 12,
+    "chapter_number": 29,
+    "action": "appearance",
+    "name_used": "Oren Dautry",
+    "notable_actions": "Stands among the Two Rivers men as they wait before the attack on Malden.",
+    "note": "on the page in this chapter; verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Thad Haren",
+    "series_order": 12,
+    "chapter_number": 29,
+    "action": "dismiss",
+    "note": "the text names 'Thad Torfinn', a Two Rivers farmer, not Thad Haren"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Jarid",
+    "series_order": 12,
+    "chapter_number": 35,
+    "action": "mention",
+    "name_used": "Jarid Sarand",
+    "context": "Has left the camps outside Caemlyn, taking armsmen with him.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Jaem",
+    "series_order": 12,
+    "chapter_number": 35,
+    "action": "dismiss",
+    "note": "the Jaem here is Melfane's son, not Vandene's Warder"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Mylen",
+    "series_order": 12,
+    "chapter_number": 37,
+    "action": "mention",
+    "name_used": "Sheraine",
+    "context": "Joline and her Warders were aghast at Sheraine's willing departure with Tuon.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Elaida do Avriny a'Roihan",
+    "series_order": 12,
+    "chapter_number": 38,
+    "action": "mention",
+    "name_used": "Elaida",
+    "context": "Tarna is described as Elaida's Keeper.",
+    "note": "verified against chapter text"
+  }
+]

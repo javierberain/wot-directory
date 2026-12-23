@@ -67,25 +67,11 @@ def norm(name):
 
 
 # ── Read-only DB open + noisy-term detection ─────────────────────────────────
-# Inlined (rather than imported) from resolve_origins.py so this read-only
-# auditor carries no dependency on the API module. Keep the noisy-term logic
-# identical to resolve_origins.is_noisy_term so both text-search tools agree
-# on what counts as a low-confidence match term.
+# The noisy-term rule lives in directory_rules (shared with recall_audit.py);
+# resolve_origins.py keeps its own copy because it is the API module.
 
-# Short / common-English tokens that occur as WoT names but also appear in
-# ordinary prose, so a whole-word match on them is not trustworthy on its own.
-COMMON_ENGLISH_WORDS = frozenset({
-    "red", "blue", "green", "brown", "gray", "grey", "white", "black", "gold",
-    "else", "true", "first", "last",
-    "dark", "light", "good", "glad", "cold", "warm", "calm", "bold",
-    "wise", "fair", "free", "high", "long", "deep", "far",
-})
-
-
-def is_noisy_term(term):
-    """True if a term is short (<4 chars) or a common English word."""
-    t = term.strip()
-    return len(t) < 4 or t.lower() in COMMON_ENGLISH_WORDS
+sys.path.insert(0, HERE)
+from directory_rules import COMMON_ENGLISH_WORDS, is_noisy_term  # noqa: E402,F401
 
 
 def open_db_ro(db_path):

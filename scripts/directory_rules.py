@@ -715,6 +715,24 @@ def is_fuller_proper_name(candidate, current_primary):
     return True
 
 
+# ── Noisy match terms ─────────────────────────────────────────────────────────
+# Shared by the read-only text auditors (mention_audit.py, recall_audit.py).
+# Short / common-English tokens that occur as WoT names but also appear in
+# ordinary prose, so a whole-word match on them is not trustworthy on its own.
+COMMON_ENGLISH_WORDS = frozenset({
+    "red", "blue", "green", "brown", "gray", "grey", "white", "black", "gold",
+    "else", "true", "first", "last",
+    "dark", "light", "good", "glad", "cold", "warm", "calm", "bold",
+    "wise", "fair", "free", "high", "long", "deep", "far",
+})
+
+
+def is_noisy_term(term):
+    """True if a term is short (<4 chars) or a common English word."""
+    t = (term or "").strip()
+    return len(t) < 4 or t.lower() in COMMON_ENGLISH_WORDS
+
+
 # ── Age normalisation ─────────────────────────────────────────────────────────
 # The extractor returns age as free text ("older (gray-haired)", "about
 # Egwene's age", "alive"). The directory stores a small ordered vocabulary so
