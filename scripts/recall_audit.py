@@ -22,6 +22,17 @@ TERM INDEX. For every character the match terms are its primary name and its
 aliases of type `primary` or `given_name` only (titles, epithets, nicknames
 and disguises are not match terms). Terms that directory_rules.is_noisy_term
 rejects (shorter than 4 characters or a common English word) are dropped.
+Characters whose primary name is in directory_rules.PRIMARY_NAME_ALLOWLIST
+(the Creator, the Dark One) have no match terms.
+
+ORDINARY WORDS. Once per run the set of lowercase words that occur at least
+ORDINARY_MIN_COUNT times IN LOWERCASE across the snapshot's chapters.full_text
+is built. A single-token match term whose lowercase form is in that set
+(Burn, Wind, Quick, Smoke, Mist, Lion, Arrow, Tell) is not a match term;
+multi-token terms are unaffected. A fuller_name candidate is rejected when any
+token it ADDS to the primary name is in that set ("If Arymilla", "King
+Alsalam", "Lion Throne", "White Lion" go; "Akoure Vayet", "Arymilla Marne"
+stay).
 
 LONGEST MATCH WINS. Each chapter is scanned once. At each position the longest
 term that matches as a whole word (case-insensitive, straight and curly
@@ -57,13 +68,15 @@ from datetime import datetime, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from directory_rules import (  # noqa: E402
-    is_fuller_proper_name, is_noisy_term, is_placeholder_name,
-    is_title_or_group_name, norm, resolve_book)
+    PRIMARY_NAME_ALLOWLIST, is_fuller_proper_name, is_noisy_term,
+    is_placeholder_name, is_title_or_group_name, norm, resolve_book)
 from mention_audit import open_db_ro  # noqa: E402
 
 DATA_DIR = os.path.join(HERE, "..", "data")
 
 MATCH_TERM_ALIAS_TYPES = ("primary", "given_name")
+ORDINARY_MIN_COUNT = 3          # lowercase occurrences that make a word ordinary
+_LOWER_WORD_RE = re.compile(r"(?<![\w'])[a-z]+(?:'[a-z]+)*(?![\w'])")
 SNIPPET_CHARS = 240
 MAX_SNIPPETS = 2
 
@@ -138,26 +151,46 @@ def load_characters(conn):
         "SELECT character_id, primary_name, character_type FROM characters")}
 
 
-def build_term_index(conn, characters):
+def build_ordinary_words(conn, min_count=ORDINARY_MIN_COUNT):
+    """Lowercase words that occur at least `min_count` times IN LOWERCASE
+    across every chapter of the snapshot. 'burn', 'wind', 'tell' and 'king'
+    qualify; a name that is only ever capitalised does not."""
+    counts = {}
+    for (text,) in conn.execute("SELECT full_text FROM chapters"):
+        for w in _LOWER_WORD_RE.findall((text or "").translate(_CURLY)):
+            counts[w] = counts.get(w, 0) + 1
+    return {w for w, n in counts.items() if n >= min_count}
+
+
+def build_term_index(conn, characters, ordinary=frozenset()):
     """{term_norm: {"text": display text, "owners": set(cid)}} from primary
-    names and primary/given_name aliases, minus noisy terms."""
+    names and primary/given_name aliases, minus noisy terms, minus single-token
+    terms that are ordinary words, and with no terms at all for allow-listed
+    primaries (the Creator, the Dark One)."""
     index = {}
 
     def add(text, cid):
         text = " ".join((text or "").translate(_CURLY).split())
         if not text or is_noisy_term(text):
             return
-        entry = index.setdefault(norm(text), {"text": text, "owners": set()})
+        key = norm(text)
+        if " " not in key and key in ordinary:
+            return
+        entry = index.setdefault(key, {"text": text, "owners": set()})
         entry["owners"].add(cid)
 
+    skip = {cid for cid, c in characters.items()
+            if c["primary_norm"] in PRIMARY_NAME_ALLOWLIST}
     for cid, c in characters.items():
+        if cid in skip:
+            continue
         add(c["primary_name"], cid)
     q = ",".join("?" * len(MATCH_TERM_ALIAS_TYPES))
     for r in conn.execute(
         f"SELECT character_id, alias_text FROM aliases WHERE alias_type IN ({q})",
         MATCH_TERM_ALIAS_TYPES,
     ):
-        if r["character_id"] in characters:
+        if r["character_id"] in characters and r["character_id"] not in skip:
             add(r["alias_text"], r["character_id"])
     return index
 
@@ -220,13 +253,22 @@ def scan_chapter_terms(text, index):
     return hits, ambiguous
 
 
-def scan_chapter_fuller_names(text, characters, alias_norms, primary_token_index):
+def _is_possessive(token):
+    """True for a token ending in 's with a straight or curly apostrophe."""
+    return token.lower().endswith(("'s", "\u2019s"))
+
+
+def scan_chapter_fuller_names(text, characters, alias_norms, primary_token_index,
+                              ordinary=frozenset()):
     """{fuller_norm: {"text", "cid", "spans": [(start, end)]}} for capitalised
     sequences of 2-4 tokens that extend exactly one character's primary name
     and are not yet an alias of anybody. A window must start and end on a
     capitalised token (never on a particle such as 'of' or 'the'), and for
     each run of capitalised tokens only the LONGEST qualifying window per
-    owner is kept ('Parede Black Wing', not also 'Black Wing')."""
+    owner is kept ('Parede Black Wing', not also 'Black Wing'). A window is
+    rejected when any token it adds to the primary name is an ordinary word
+    ('If Arymilla', 'King Alsalam', 'White Lion') or a possessive ending in
+    's, straight or curly ("Sheriam's Arinvar", "Morvrin's Jori")."""
     text_cmp = text.translate(_CURLY)
     found = {}
     for m in _NAME_RUN_RE.finditer(text_cmp):
@@ -256,6 +298,13 @@ def scan_chapter_fuller_names(text, characters, alias_norms, primary_token_index
                           if is_fuller_proper_name(seq, characters[cid]["primary_name"])]
                 if len(owners) != 1:
                     continue
+                primary_toks = set(characters[owners[0]]["primary_norm"].split())
+                added = set(seq_norm.split()) - primary_toks
+                if added & ordinary:
+                    continue
+                if any(_is_possessive(tok) for tok in toks[i:i + size]
+                       if norm(tok) not in primary_toks):
+                    continue
                 taken.add(owners[0])
                 start = m.start() + offsets[i][0]
                 end = m.start() + offsets[i + size - 1][1]
@@ -274,7 +323,8 @@ def run_audit(db_path, book=None, all_books=False, out_path=None,
     books, snapshot_slot = load_books(conn, book, all_books)
     chapters = load_chapters(conn, [b["book_id"] for b in books])
     characters = load_characters(conn)
-    index = build_term_index(conn, characters)
+    ordinary = build_ordinary_words(conn)
+    index = build_term_index(conn, characters, ordinary)
     appearances = load_pairs(conn, "appearances")
     mentions = load_pairs(conn, "mentions")
     alias_norms = load_all_alias_norms(conn)
@@ -337,7 +387,7 @@ def run_audit(db_path, book=None, all_books=False, out_path=None,
             candidates.append(cand)
 
         for seq_norm, f in scan_chapter_fuller_names(
-                text, characters, alias_norms, primary_token_index).items():
+                text, characters, alias_norms, primary_token_index, ordinary).items():
             c = characters[f["cid"]]
             spans = sorted(f["spans"])
             cand = {
@@ -367,6 +417,8 @@ def run_audit(db_path, book=None, all_books=False, out_path=None,
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "scope": "all-books" if all_books else slot,
         "decision_files": [os.path.basename(p) for p in decision_files_used],
+        "ordinary_words": len(ordinary),
+        "match_terms": len(index),
         "books": [per_book[k] for k in sorted(per_book)],
         "candidates": candidates,
     }
@@ -383,6 +435,9 @@ def run_audit(db_path, book=None, all_books=False, out_path=None,
 
 def _print_report(db_path, report):
     print(f"\nRECALL AUDIT (read-only): {db_path}")
+    print(f"{report['match_terms']} match terms; {report['ordinary_words']} ordinary "
+          f"words (lowercase, {ORDINARY_MIN_COUNT}+ occurrences) excluded from "
+          f"single-token terms and fuller-name additions")
     print(f"{'book':<12}{'chapters':>9}{'missing refs':>14}{'fuller names':>14}"
           f"{'ambiguous':>11}{'suppressed':>12}")
     for b in report["books"]:

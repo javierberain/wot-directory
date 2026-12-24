@@ -17,7 +17,11 @@ Covers:
   6. a dismissed decision suppresses its candidate;
   7. apply_recall: mention adds the row; fuller_name adds the alias and
      promotes the primary name; appearance replaces an existing mention; a
-     name absent from the text is refused; a second run changes nothing.
+     name absent from the text is refused; a second run changes nothing;
+  8. ordinary words: a single-token term whose lowercase form occurs 3+ times
+     in lowercase in the snapshot text is not a match term (multi-token terms
+     are unaffected); a fuller_name that adds an ordinary word is rejected;
+  9. allow-listed primaries (the Dark One) yield no missing_reference.
 """
 
 import json
@@ -199,6 +203,96 @@ def test_sentence_start_flag():
         rolan = {c["fuller_name"]: c["sentence_start"] for c in rep["candidates"]
                  if c["kind"] == "fuller_name" and c["character"] == "Rolan"}
         assert rolan == {"Perhaps Rolan": True, "Surely Rolan": True}, rolan
+
+
+# ── 8-9: ordinary words and the allowlist ─────────────────────────────────────
+
+def test_ordinary_word_terms():
+    with tempfile.TemporaryDirectory() as tmp:
+        db, conn, ch = _setup(tmp)
+        _add(conn, "Burn", ctype="wolf")
+        _add(conn, "Tell Lewin", aliases=[("Tell", "given_name")])
+        _add(conn, "Stepper", ctype="horse")
+        conn.execute("UPDATE chapters SET full_text = ? WHERE chapter_id = ?", (
+            "Burn ran ahead. The fire would burn, and burn, and burn again. "
+            "Tell Lewin was told to tell them; tell him and tell her. "
+            "Stepper stamped. A stepper is not a horse, nor a stepper.",
+            ch[0]))
+        conn.execute("UPDATE chapters SET full_text = ? WHERE chapter_id = ?",
+                     ("Burn watched. Tell came. Stepper waited.", ch[1]))
+        conn.commit()
+        conn.close()
+        rep = _audit(db, tmp)
+        refs = _refs(rep)
+        # 'burn' occurs 3x in lowercase -> Burn is not a match term anywhere
+        assert not any(k[0] == "Burn" for k in refs), refs.keys()
+        # 'tell' 4x -> the bare given_name 'Tell' is dropped (ch1 has only
+        # "Tell"), but the two-token primary 'Tell Lewin' still matches in ch0
+        assert ("Tell Lewin", 0) in refs and refs[("Tell Lewin", 0)]["occurrences"] == 1
+        assert ("Tell Lewin", 1) not in refs
+        # 'stepper' only 2x in lowercase -> still a match term in both chapters
+        # (matching is case-insensitive, so the two lowercase hits count too)
+        assert refs[("Stepper", 0)]["occurrences"] == 3 and ("Stepper", 1) in refs
+        assert rep["ordinary_words"] > 0
+        # the builder itself: lowercase forms only, 3+ occurrences
+        conn = sqlite3.connect(db)
+        words = recall_audit.build_ordinary_words(conn)
+        conn.close()
+        assert {"burn", "tell", "and"} <= words, words
+        assert "stepper" not in words and "lewin" not in words
+
+
+def test_fuller_name_rejects_added_ordinary_word():
+    with tempfile.TemporaryDirectory() as tmp:
+        db, conn, ch = _setup(tmp)
+        _add(conn, "Arymilla")
+        _add(conn, "Alsalam")
+        _add(conn, "Lion", ctype="horse")
+        conn.execute("UPDATE chapters SET full_text = ? WHERE chapter_id = ?", (
+            "If Arymilla came, Arymilla Marne would say so; if not now, if "
+            "ever, if at all. "
+            "King Alsalam ruled; a king is a king is a king. "
+            "The White Lion flew over the Lion Throne; white, white, white; "
+            "a throne, the throne, his throne.", ch[0]))
+        conn.commit()
+        conn.close()
+        fuller = {(c["character"], c["fuller_name"]) for c in _audit(db, tmp)["candidates"]
+                  if c["kind"] == "fuller_name"}
+        assert fuller == {("Arymilla", "Arymilla Marne")}, fuller
+
+
+def test_fuller_name_rejects_added_possessive():
+    with tempfile.TemporaryDirectory() as tmp:
+        db, conn, ch = _setup(tmp)
+        _add(conn, "Arinvar")
+        _add(conn, "Jori")
+        _add(conn, "Akoure")
+        conn.execute("UPDATE chapters SET full_text = ? WHERE chapter_id = ?", (
+            "Sheriam's Arinvar stood by the door. "
+            "Morvrin\u2019s Jori waited outside. "
+            "Akoure Vayet said nothing.", ch[0]))
+        conn.commit()
+        conn.close()
+        fuller = {(c["character"], c["fuller_name"]) for c in _audit(db, tmp)["candidates"]
+                  if c["kind"] == "fuller_name"}
+        assert fuller == {("Akoure", "Akoure Vayet")}, fuller
+        assert recall_audit._is_possessive("Sheriam's") and recall_audit._is_possessive("Morvrin\u2019s")
+        assert not recall_audit._is_possessive("Vayet") and not recall_audit._is_possessive("al'Thor")
+
+
+def test_allowlisted_primary_yields_no_reference():
+    with tempfile.TemporaryDirectory() as tmp:
+        db, conn, ch = _setup(tmp)
+        _add(conn, "the Dark One", ctype="other")
+        _add(conn, "the Creator", ctype="other")
+        _add(conn, "Dark Dancer", ctype="other")
+        conn.execute("UPDATE chapters SET full_text = ? WHERE chapter_id = ?",
+                     ("The Dark One stirred and the Creator was silent; the "
+                      "Dark Dancer laughed.", ch[0]))
+        conn.commit()
+        conn.close()
+        refs = _refs(_audit(db, tmp))
+        assert set(k[0] for k in refs) == {"Dark Dancer"}, refs.keys()
 
 
 # ── 6: suppression by decisions ───────────────────────────────────────────────

@@ -769,5 +769,84 @@
     "name_used": "Elaida",
     "context": "Tarna is described as Elaida's Keeper.",
     "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Mazrim Taim",
+    "series_order": 12,
+    "chapter_number": 27,
+    "action": "mention",
+    "name_used": "Taim",
+    "context": "Watching a Red sister joke with an Asha'man, Rand wonders whether Taim has effected a change for the better.",
+    "note": "verified against chapter text"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Jori",
+    "series_order": 12,
+    "chapter_number": 29,
+    "action": "dismiss",
+    "note": "the bare 'Jori' here continues 'Jori Congar' of the Two Rivers, not Jori the Cairhienin Warder"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "Callandor",
+    "series_order": 12,
+    "chapter_number": 21,
+    "action": "dismiss",
+    "note": "the sword is an object; no chapter record wanted for it"
+  },
+  {
+    "kind": "missing_reference",
+    "character": "gray cat",
+    "series_order": 12,
+    "chapter_number": 2,
+    "action": "dismiss",
+    "note": "generic animal, not this row"
+  },
+  {
+    "kind": "fuller_name",
+    "character": "Dara",
+    "series_order": 12,
+    "chapter_number": 11,
+    "action": "dismiss",
+    "note": "'Fal Dara' is the Shienaran city",
+    "fuller_name": "Fal Dara"
+  },
+  {
+    "kind": "fuller_name",
+    "character": "Dara",
+    "series_order": 12,
+    "chapter_number": 20,
+    "action": "dismiss",
+    "note": "'Fal Dara' is the Shienaran city",
+    "fuller_name": "Fal Dara"
+  },
+  {
+    "kind": "fuller_name",
+    "character": "Fearil",
+    "series_order": 12,
+    "chapter_number": 27,
+    "action": "dismiss",
+    "note": "'Warder' is a role word, not part of his name",
+    "fuller_name": "Warder Fearil"
+  },
+  {
+    "kind": "fuller_name",
+    "character": "Mistress Ayellin",
+    "series_order": 12,
+    "chapter_number": 29,
+    "action": "dismiss",
+    "note": "Jon Ayellin is a different person",
+    "fuller_name": "Jon Ayellin"
+  },
+  {
+    "kind": "fuller_name",
+    "character": "Mistress Barran",
+    "series_order": 12,
+    "chapter_number": 29,
+    "action": "dismiss",
+    "note": "Hu Barran is a different person",
+    "fuller_name": "Hu Barran"
   }
 ]
